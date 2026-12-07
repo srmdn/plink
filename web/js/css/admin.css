@@ -1881,7 +1881,7 @@ html { scroll-padding-bottom: 130px; }
 @media (max-width: 620px) { .guide-module-grid, .guide-definition-grid { grid-template-columns: minmax(0, 1fr); } .guide-heading h2 { font-size: 18px; } .guide-heading { gap: 10px; } .guide-table th, .guide-table td { padding: 10px; } .guide-table th:first-child { width: 36%; } }
 @media (max-width: 350px) { .guide-toc-menu { width: min(300px, calc(100vw - 24px)); } }
 
-/* Field-level validation messages (audit finding 18). Rendered next to the
+/* Field-level validation messages. Rendered next to the
    inputs from offersDashboardData.FieldErrors; the form-level banner above
    the form stays. */
 .admin-page .field-error { margin:6px 0 0; color:var(--danger); font-size:12px; overflow-wrap:anywhere; }
@@ -1891,7 +1891,7 @@ html { scroll-padding-bottom: 130px; }
 .admin-page .traffic-sources-wrap { margin-bottom:20px; }
 .admin-page .ref-empty-note { color:var(--muted); padding:12px 0; font-size:12px; }
 
-/* Media library (audit P3). The page reuses the link-table surface, so only
+/* Media library. The page reuses the link-table surface, so only
    the media-specific cells carry new classes: thumbnail, middle-truncated
    content-hash name, and the referenced badge. Copy URL uses the existing
    data-copy-url handler in admin.js. */
@@ -1915,7 +1915,7 @@ html { scroll-padding-bottom: 130px; }
   .admin-page .media-thumb { flex-basis:34px; width:34px; height:34px; }
 }
 
-/* Desktop widening (audit finding 17). Below 1024px nothing changes; the
+/* Desktop widening. Below 1024px nothing changes; the
    bottom nav stays the admin identity. From 1024px the content column settles
    at ~1080px, long forms cap at ~880px so fields stay readable, and tables
    use the full column width. */

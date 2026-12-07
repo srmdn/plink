@@ -1097,8 +1097,8 @@ body[data-favorites-page] [data-favorite-card].is-favorite {
 .catalog-page.disabled { opacity: .45; }
 @media(max-width:700px) { .catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .catalog-filters input { grid-column: 1 / -1; } .catalog-filters button { grid-column: 1 / -1; } }
 
-/* Typographic auto-mark for cards without an image (audit finding 12).
-   The item title becomes the placeholder mark; the line-icon stays as a
+/* Typographic auto-mark for cards without an image. The item title becomes
+   the placeholder mark; the line-icon stays as a
    small secondary type cue. Truncation is CSS-only (two-line clamp with
    ellipsis, ~3 words / ~24 characters) so no JavaScript or Go change is
    needed. Row-layout service and resource cards keep the icon only. */
@@ -1121,7 +1121,7 @@ body[data-favorites-page] [data-favorite-card].is-favorite {
 .offer-card--no-image .item-illustration { width:32px; height:24px; opacity:.45; }
 .offer-grid > .offer-card--service .offer-mark, .offer-grid > .offer-card--resource .offer-mark { display:none; }
 
-/* Desktop widening (audit finding 10). The mobile 480px frame below 768px is
+/* Desktop widening. The mobile 480px frame below 768px is
    the product identity and stays untouched; from 768px the shell matches the
    720px article measure and the catalog grid keeps two columns with a wider
    gap. The bottom nav stays fixed and proportional. */
