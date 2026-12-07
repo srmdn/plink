@@ -2,6 +2,17 @@
 
 All notable changes to Plink are documented in this file.
 
+## v1.6.3
+
+### Changed
+
+- The README is reorganized around setup, security, and public behavior, with
+  a table of contents and current UI labels.
+- CI runs formatting, vet, tests, build, and `govulncheck` on every push and
+  pull request to `main`.
+- Requires Go 1.26.11 or newer; earlier patch releases predate standard-library
+  security fixes.
+
 ## v1.6.2
 
 ### Changed
