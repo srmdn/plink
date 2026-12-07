@@ -2,12 +2,37 @@
 
 Self-hosted and production-ready.
 
-Self-hosted link shortener, bio-link page, and article publisher that can stay minimal or grow into a public catalog. No prefix, no bloat — `yourdomain.com/my-link` goes straight to the destination.
+A link shortener, bio-link page, and article publisher that can stay minimal or grow into a public catalog. No prefix, no bloat — `yourdomain.com/my-link` goes straight to the destination.
 
 ```
 yourdomain.com/shopee-referral  →  https://shopee.com/...?ref=xxx
 yourdomain.com/tokopedia-promo  →  https://tokopedia.com/...
 ```
+
+## Contents
+
+- [Features](#features)
+- [Stack](#stack)
+- [Quick start](#quick-start)
+- [Configuration](#configuration)
+- [Security](#security)
+- [Documentation](#documentation)
+- [Public storefront](#public-storefront)
+  - [Catalog and navigation](#catalog-and-navigation)
+  - [Site identity and public features](#site-identity-and-public-features)
+  - [Program status and offer links](#program-status-and-offer-links)
+  - [Product detail pages and WhatsApp](#product-detail-pages-and-whatsapp)
+  - [Notices and caching](#notices-and-caching)
+  - [Rolling back after using unlisted links](#rolling-back-after-using-unlisted-links)
+- [Writing articles](#writing-articles)
+- [Admin dashboard](#admin-dashboard)
+  - [Analytics dashboard](#analytics-dashboard)
+- [SEO and social sharing](#seo-and-social-sharing)
+  - [Public address and editable copy](#public-address-and-editable-copy)
+  - [Automatic catalog item previews](#automatic-catalog-item-previews)
+- [Build](#build)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Features
 
@@ -33,7 +58,7 @@ yourdomain.com/tokopedia-promo  →  https://tokopedia.com/...
 - Optional product detail pages — add a price, product type, details, and
   fulfillment information, with an optional WhatsApp ordering button. Detail
   pages use the item slug and record page views separately from other clicks
-- Project listing — a Portofolio section and `/offers?view=projects`; project cards
+- Project listing — a Portfolio section and `/offers?view=projects`; project cards
   link straight to their URL, like article cards
 - Feature toggles — Settings → Public features with preset modes (full catalog, bio
   link, or shortener-only) or per-feature switches; disabled features leave the
@@ -147,7 +172,16 @@ variables `ANALYTICS_SCRIPT_URL`, `ANALYTICS_WEBSITE_ID`, and
   origin is then allowed through the Content-Security-Policy automatically. A
   self-hosted instance never loads anyone else's analytics.
 
-## Public homepage
+## Documentation
+
+- The in-app **Guide** (header and Settings) covers the admin workflows.
+- [CHANGELOG.md](CHANGELOG.md) records releases, behavior changes, and schema history.
+- [CONTRIBUTING.md](CONTRIBUTING.md) covers checks, code style, and migrations.
+- [.env.example](.env.example) lists every configuration variable.
+
+## Public storefront
+
+### Catalog and navigation
 
 Plink uses a mobile-first storefront that widens on desktop, with a bottom
 navigation that adapts to the enabled features: Home, Catalog, and Favorites,
@@ -164,10 +198,13 @@ product detail page. Native articles are hosted at `/a/<slug>`.
 Admin uses Links, Catalog, Articles, Analytics, and Settings in its navigation.
 The Guide is available from the header and Settings. Catalog items have an explicit
 product, referral, service, resource, article, or project type; services appear in
-the Jasa tab and articles in the Bacaan section. Legacy standalone links categorized
-as Service, Services, or Jasa also appear in the Jasa tab. Existing offers default
+the Services section and articles in the Reading section. Legacy standalone links
+categorized as Service, Services, or Jasa also appear in the Services section.
+Existing offers default
 to referral during migration; review their types before publishing. Item type is
 separate from category and program status.
+
+### Site identity and public features
 
 Settings controls the public name, description, referral disclosure, featured
 pick visibility/limit, and independent public/admin accent and background colors.
@@ -187,8 +224,10 @@ individually: public homepage, catalog, services, articles, projects, resources,
 profile, support buttons, favorites, and the floating contact button. Disabled
 features disappear from the navigation and their URLs return 404, while
 short-link redirects keep working; the root becomes a minimal page when the
-storefront is off. Schema v17 adds these flags and schema v18 adds the contact
-button channels and flag; defaults keep existing installs unchanged.
+storefront is off. These settings are stored in SQLite; defaults keep existing
+installs unchanged. See [CHANGELOG.md](CHANGELOG.md) for schema history.
+
+### Program status and offer links
 
 Program status controls every active slug attached to an Offer. Paused,
 upcoming, and ended programs show one shared visitor notice; expired programs
@@ -209,8 +248,8 @@ that redirect behavior during migration. With the notice behavior, the same
 URL becomes an optional provider-website button, with no automatic forwarding.
 Catalog visibility is separate from program status; hiding a card does not
 pause its slugs. Disabling an individual Link still returns 404.
-Standalone links can also be hidden from public listings using **Sembunyikan
-dari daftar publik**. The active URL still redirects for anyone who knows it;
+Standalone links can also be hidden from public listings using **Hide from the
+public list**. The active URL still redirects for anyone who knows it;
 this setting does not provide access control. Featured links remain hidden
 while this option is enabled. For links attached to a catalog item, use that
 item's visibility setting instead.
@@ -219,6 +258,8 @@ public card whenever the item is visible and available.
 Editing a catalog item's description, category, or provider does not change
 those fields on existing attached links. Manage each link's metadata in Links;
 new channel links inherit the item's category and provider when created.
+
+### Product detail pages and WhatsApp
 
 For a product, enable **Use a detail page for this product card** to show a
 local product page before the existing destination. The page uses the item slug
@@ -232,7 +273,7 @@ their previous card behavior until it is enabled. The existing short slug
 continues to redirect as before, and opening a product page does not count as a
 redirect click. Each product page visit is recorded as a detail-page view,
 shown as an all-time count in the product form and kept out of slug and
-WhatsApp click totals. Detail-page views require schema v24. Price, detailed
+WhatsApp click totals. Price, detailed
 description, and delivery information are optional. The fulfillment heading
 reads "Delivery or access" for digital products and "Delivery or fulfillment"
 otherwise.
@@ -245,14 +286,14 @@ containing the product name and detail-page URL; no message is sent automaticall
 For a new product, leaving its short-link destination empty creates a link to
 that WhatsApp number. If a destination is already set, it stays unchanged. Later
 number changes update the product button; edit the short-link destination in
-**Tautan** if it should change too.
+**Links** if it should change too.
 
 WhatsApp button clicks are recorded separately from short-link redirect clicks.
 The product editor shows an all-time count, and Analytics shows the count for
 the selected period and category. These counts do not indicate that a message
 was sent, an order was placed, or a payment was made. Grouped link rankings and
 source charts do not include WhatsApp button clicks. WhatsApp settings and click
-history require schema v21 and are unavailable in older binaries.
+history are unavailable in older binaries; see [CHANGELOG.md](CHANGELOG.md).
 
 A product detail page also shows a secondary **Ask about this item** action when
 the floating contact feature is on and at least one contact channel is
@@ -260,6 +301,8 @@ configured. The action uses the first configured channel; an email link gets the
 item title as its subject, and a WhatsApp link gets a draft message with the item
 name and detail-page URL. Clicks on this secondary action are not added to the
 product's WhatsApp click count.
+
+### Notices and caching
 
 Notice views are stored separately and shown per Offer and channel slug. They
 do not inflate redirect-click analytics; the provider-website button is a direct
@@ -286,7 +329,7 @@ including link edits and analytics, unless separately recovered.
 The footer links to Plink's GitHub repository so you can share or self-host
 the project without exposing deployment-specific configuration.
 
-## Write an article
+## Writing articles
 
 Open **Articles → New article** in the admin. Add a title and write in the
 visual editor or Markdown source. Add a cover, excerpt, slug, publish date, and
@@ -309,7 +352,7 @@ are still referenced, open **Media** from the Articles page. Unreferenced upload
 older than 48 hours are removed automatically. To change the editor code,
 see [the editor build instructions](editor-src/README.md).
 
-## Dashboard
+## Admin dashboard
 
 The admin dashboard keeps daily link management compact. It includes summary
 metrics, live search, category, status, and date filtering, JSON and CSV export,
@@ -321,7 +364,7 @@ click totals per offer and slug, filters links by channel or campaign, and
 controls homepage placement and expiry. Add channel links with an optional
 campaign label to compare tracking slugs across a promotion.
 
-## Analytics dashboard
+### Analytics dashboard
 
 The analytics dashboard turns redirect clicks into a promotion view. Filter by
 period and group results by provider, channel, campaign, or individual slug.
@@ -353,9 +396,8 @@ item previews are enabled, recognized social-preview crawlers receive server-ren
 metadata from the attached catalog item on the same slug; no extra share URL or
 public item detail page is required. Verify real social previews after deployment
 at the public URL, since crawlers cannot reach localhost and may cache old cards.
-Schema v11 adds three optional SEO settings and preserves existing values.
 
-## Public address and editable copy
+### Public address and editable copy
 
 Settings → SEO & sharing includes **Public address**. A saved origin overrides
 `PUBLIC_URL`; clearing it restores the environment fallback, then the request
@@ -365,17 +407,17 @@ or the listening address. Production requires HTTPS and rejects paths, query
 strings, fragments, credentials, and invalid ports. HTTP is supported in development.
 
 Settings → Home & services content edits the hero label/title/description and service
-section title/description. Schema v12 preserves the previous copy as defaults.
+section title/description.
 The program notice shares the public theme and configured logo. Generated OG cards
 can use public HTTPS PNG/JPG/WebP logos or embedded `/js/` raster assets. Remote
 logos have time, byte, pixel, redirect, and public-network limits. Unsupported SVG
 or unreachable logos use the default mark; a custom share image is available for
 full art direction. Generated card variants are cached in memory.
 
-## Automatic catalog item previews
+### Automatic catalog item previews
 
 Settings → SEO & sharing includes **Automatic preview per Catalog item**, enabled
-by default (schema v13). All active channel slugs inherit the attached item's title,
+by default. All active channel slugs inherit the attached item's title,
 description and image without duplicate fields. Missing descriptions use the item
 title/provider; missing images generate a themed 1200×630 card. Site share images
 remain section-level defaults and do not replace item-specific cards.
