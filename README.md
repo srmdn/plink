@@ -68,7 +68,7 @@ yourdomain.com/tokopedia-promo  →  https://tokopedia.com/...
 
 ## Quick start
 
-**Requires Go 1.26.6+**
+**Requires Go 1.26.11+**
 
 ```bash
 git clone https://github.com/srmdn/plink

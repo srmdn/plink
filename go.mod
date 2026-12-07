@@ -1,6 +1,6 @@
 module github.com/srmdn/plink
 
-go 1.26.6
+go 1.26.11
 
 require (
 	github.com/disintegration/imaging v1.6.2
