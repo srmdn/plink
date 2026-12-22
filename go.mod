@@ -5,7 +5,7 @@ go 1.26.11
 require (
 	github.com/disintegration/imaging v1.6.2
 	github.com/gen2brain/webp v0.6.4
-	github.com/yuin/goldmark v1.8.7
+	github.com/yuin/goldmark v1.8.8
 	golang.org/x/image v0.48.0
 	modernc.org/sqlite v1.62.0
 )
